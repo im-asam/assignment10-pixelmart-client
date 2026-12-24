@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useApi, ApiState } from "@/components/dashboard";
 import { Stars, EmptyState, Avatar } from "@/components/ui";
 import type { Product, Review } from "@/lib/types";
@@ -8,8 +8,9 @@ import { fmtDate } from "@/lib/types";
 
 export default function SellerReviews() {
   const [productId, setProductId] = useState(""); const [rating, setRating] = useState("");
+  const [mine, setMine] = useState<Product[]>([]);
   const products = useApi<{ products: Product[] }>("/api/seller/products?limit=50");
-  const mine = products.data?.products ?? [];
+  useEffect(() => { if (products.data) setMine(products.data.products); }, [products.data]);
   const q = new URLSearchParams(); if (productId) q.set("productId", productId); if (rating) q.set("rating", rating);
   const { data, error, loading, reload } = useApi<{ reviews: Review[] }>(`/api/seller/reviews${q.toString() ? `?${q}` : ""}`);
   return (
