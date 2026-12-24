@@ -7,7 +7,6 @@ export interface Order { _id: string; buyerId?: string; buyerEmail?: string; buy
 export interface Payment { _id: string; orderId: string; buyerEmail?: string; gateway?: string; transactionId?: string; amount: number; currency?: string; status: string; validation?: { verified?: boolean; method?: string; sessionId?: string; paymentIntentId?: string }; validatedAt?: string; createdAt?: string; }
 export interface ApiUser { _id?: string; id?: string; name: string; email: string; image?: string; role: string; phone?: string; bio?: string; status: string; createdAt?: string; sellerApplication?: SellerApplication | null; }
 export interface SellerApplication { storeName: string; storeDescription?: string; contactEmail?: string; contactPhone?: string; portfolioUrl?: string; status: string; appliedAt?: string; rejectionReason?: string; }
-export interface Paged<T> { total: number; page: number; totalPages: number; pageSize: number; }
 export const money = (n?: number | null) => `$${(n ?? 0).toFixed(2)}`;
 export const fmtDate = (d?: string) => d ? new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "—";
 export const cap = (s?: string) => s ? s.charAt(0).toUpperCase() + s.slice(1) : "—";
