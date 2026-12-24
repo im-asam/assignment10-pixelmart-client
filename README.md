@@ -2,7 +2,7 @@
 
 PixelMart is a multi-vendor digital marketplace where independent creators publish and sell website templates, UI kits, source-code packages, graphics, illustrations, e-books and presentation templates, and buyers discover, purchase and securely download them.
 
-**Live URL:** _to be added after deployment_
+**Live URL:** https://assignment10-pixelmart-client.vercel.app
 
 ## Key features
 
