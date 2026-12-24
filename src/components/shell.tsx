@@ -3,7 +3,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
 import toast from "react-hot-toast";
-import { ShoppingCart, Menu, X, LayoutGrid, LogOut, Mail, MapPin, Phone, Github, Linkedin, Youtube } from "lucide-react";
+import { ShoppingCart, Menu, X, LayoutGrid, LogOut, Mail, MapPin, Phone } from "lucide-react";
 import { useSession, signOut, roleHome } from "@/lib/auth-client";
 import { useCart } from "./cart";
 import { Avatar } from "./ui";
@@ -70,8 +70,12 @@ export function Footer() {
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-paper/65">A marketplace for digital work — templates, UI kits, graphics, e-books and source code from independent creators, delivered the moment you pay.</p>
           <div className="mt-6 flex gap-2">
             <a href="https://x.com" target="_blank" rel="noreferrer" aria-label="PixelMart on X" className="flex h-9 w-9 items-center justify-center rounded-lg border border-paper/20 hover:border-teal hover:text-teal"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
-            {[{ Icon: Github, label: "GitHub", href: "https://github.com" }, { Icon: Linkedin, label: "LinkedIn", href: "https://linkedin.com" }, { Icon: Youtube, label: "YouTube", href: "https://youtube.com" }].map(({ Icon, label, href }) => (
-              <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={`PixelMart on ${label}`} className="flex h-9 w-9 items-center justify-center rounded-lg border border-paper/20 hover:border-teal hover:text-teal"><Icon size={16} strokeWidth={1.5} /></a>
+            {[
+              { label: "GitHub", href: "https://github.com", path: "M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 1.28 1.06.41 2.24 0 1.6-.01 1.13.01 2.46 0 .24.16.53.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z" },
+              { label: "LinkedIn", href: "https://linkedin.com", path: "M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z" },
+              { label: "YouTube", href: "https://youtube.com", path: "M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81zM9.55 15.57V8.43L15.82 12l-6.27 3.57z" },
+            ].map(({ label, href, path }) => (
+              <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={`PixelMart on ${label}`} className="flex h-9 w-9 items-center justify-center rounded-lg border border-paper/20 hover:border-teal hover:text-teal"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden><path d={path} /></svg></a>
             ))}
           </div>
         </div>
